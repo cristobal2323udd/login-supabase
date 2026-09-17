@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mi cuenta</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="salir()">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>
+        Salir
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding ion-text-center">
+  <h1>¡Estás dentro! 🎉</h1>
+  <p>Sesión iniciada como:</p>
+  <h2>{{ email() }}</h2>
+  <p>
+    Ahora <code>auth.uid()</code> tiene tu id. Con eso, las policies de RLS
+    pueden dejar que cada usuario toque solo lo suyo.
+  </p>
+</ion-content>
