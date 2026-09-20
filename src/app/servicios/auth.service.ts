@@ -40,10 +40,4 @@ export class AuthService {
     const { data } = await supabase.auth.getUser();
     return data.user;
   }
-
-  // Escuchar cambios de sesión (login / logout). Devuelve cómo cancelar.
-  alCambiar(callback: (sesion: Session | null) => void): () => void {
-    const { data } = supabase.auth.onAuthStateChange((_evento, sesion) => callback(sesion));
-    return () => data.subscription.unsubscribe();
-  }
 }
