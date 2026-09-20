@@ -5,7 +5,7 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <ion-segment [(ngModel)]="modo" (ngModelChange)="error.set('')">
+  <ion-segment [(ngModel)]="modo" (ngModelChange)="limpiarMensajes()">
     <ion-segment-button value="entrar"><ion-label>Entrar</ion-label></ion-segment-button>
     <ion-segment-button value="crear"><ion-label>Crear cuenta</ion-label></ion-segment-button>
   </ion-segment>
@@ -28,6 +28,10 @@
 
     @if (error()) {
       <ion-text color="danger"><p class="ion-padding-start">{{ error() }}</p></ion-text>
+    }
+
+    @if (aviso()) {
+      <ion-text color="success"><p class="ion-padding-start">{{ aviso() }}</p></ion-text>
     }
 
     <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="cargando()">

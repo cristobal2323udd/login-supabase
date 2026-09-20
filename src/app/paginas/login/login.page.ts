@@ -27,11 +27,17 @@ export class LoginPage {
   modo = signal<"entrar" | "crear">("entrar");
   cargando = signal(false);
   error = signal("");
+  aviso = signal("");
 
   form = this.fb.nonNullable.group({
     email: ["", [Validators.required, Validators.email]],
     password: ["", [Validators.required, Validators.minLength(6)]],
   });
+
+  limpiarMensajes() {
+    this.error.set("");
+    this.aviso.set("");
+  }
 
   async enviar() {
     if (this.form.invalid) {
@@ -39,11 +45,22 @@ export class LoginPage {
       return;
     }
     this.cargando.set(true);
-    this.error.set("");
+    this.limpiarMensajes();
     const { email, password } = this.form.getRawValue();
     try {
       if (this.modo() === "crear") {
-        await this.auth.registrarse(email, password);
+        const resultado = await this.auth.registrarse(email, password);
+
+        if (resultado === "ya-existe") {
+          this.modo.set("entrar");
+          this.error.set("Ese correo ya tiene cuenta. Entra con tu contraseña.");
+          return;
+        }
+        if (resultado === "confirmar-correo") {
+          this.modo.set("entrar");
+          this.aviso.set(`Cuenta creada. Te enviamos un correo a ${email}: ábrelo para confirmarla y después entra.`);
+          return;
+        }
       } else {
         await this.auth.ingresar(email, password);
       }
